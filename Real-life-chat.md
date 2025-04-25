@@ -81,6 +81,20 @@ and they will see that new tweet so
 let's do
 prepend to tweets so it will show up at
 the very top here
+
+```
+class Tweet < ApplicationRecord
+    validates :body, presence: true
+
+     after_create_commit {broadcast_prepend_to "tweets" }
+
+end
+
+```
+
+
+
+
 so by saying tweets here we actually
 need to create a frame on the page that
 has the same name so if we go into our
@@ -88,10 +102,27 @@ index.html.erb
 we can add a turbo frame
 tag with the name of tweets
 and we can wrap our tweets around
-that so let's refresh our page we'll see
+that 
+
+```
+ <!-- Lista de tweets -->
+ <%= turbo_frame_tag "tweets" do  %>
+     <div class="space-y-5">
+       <% @tweets.each do |tweet| %>
+         <%= render partial: "tweet", locals: { tweet: tweet } %>
+       <% end %>
+     </div>
+<% end %>
+```
+
+
+so let's refresh our page we'll see
 that there are no differences here
 visually but we do have that turbo frame
 with the id of tweets
+```
+ <%= turbo_frame id="tweets" %>
+```
 so whatever we pass in is passed to dom
 id
 um and if it's a regular string it just
@@ -101,6 +132,22 @@ last thing to do to wire the front end
 to the back end and that is
 adding a turbo stream
 from tweets tag
+
+
+
+```
+  <!-- Lista de tweets -->
+
+   <%= turbo_stream_from "tweets"  %>
+ <%= turbo_frame_tag "tweets" do  %>
+     <div class="space-y-5">
+       <% @tweets.each do |tweet| %>
+         <%= render partial: "tweet", locals: { tweet: tweet } %>
+       <% end %>
+     </div>
+<% end %>
+```
+
 what this is going to do is actually set
 up a line of code in your html that says
 hey javascript go and stream from the
@@ -112,11 +159,30 @@ tweet.rb
 is going to broadcast to the tweets
 channel and it's going to then uh
 prepend that
-to the target of tweets so now if we
+to the target of tweets
+```
+class Tweet < ApplicationRecord
+    validates :body, presence: true
+
+     after_create_commit {broadcast_prepend_to "tweets" } # Esta linea en especial
+
+
+end
+```
+
+ so now if we
 jump back to the browser and we refresh
 the page what we'll see here is the
 turbo cable stream
-source tag on the page and this is
+source tag on the page
+```
+<turbo-cable-stream-source channel="Turbo::StreamsChannel" signed-stream-name="InR3ZWV0cyI=--c97f5d40950ae908165f23845bc6c0647fb06ed2c901448b82633eeb56b1170b" connected=""></turbo-cable-stream-source>
+```
+
+
+
+
+ and this is
 what's going to be sent over
 action cable and it will start streaming
 from
