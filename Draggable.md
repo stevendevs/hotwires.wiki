@@ -24,7 +24,10 @@ but what would be great if I could
 actually move around so to make
 something draggable just add a
 dragable attribute to the HTML
-save
+```
+<li  draggable="true">
+```
+
 that and now you can see that I'm
 actually moving things around now
 nothing's changing on the page nothing's
@@ -32,7 +35,13 @@ happening but now I'm able to hook in
 some JavaScript events and actually make
 things over since we're going to do this
 with stimulus let's make a stimulus
-controller so now we've got a reorder
+controller
+
+```
+./bin/rails g stimulus reorder
+```
+
+ so now we've got a reorder
 controller that we can use pretty
 straightforward I'm going to hook this
 up I'm going to put this on the index
