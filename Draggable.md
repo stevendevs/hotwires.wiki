@@ -41,6 +41,116 @@ controller
 ./bin/rails g stimulus reorder
 ```
 
+
+
+
+
+
+    
+```
+<div class="bg-yellow-200 w-[%90]" data-controller="reorder"> 
+
+<ul class="w-full">
+  <% @articles.each do |article| %>
+    <%= render partial: "article", locals: { article: article } %>
+  <% end %>
+</ul>
+
+</div>
+
+
+```
+
+
+
+```
+
+
+
+<div class=" w-full h-screen flex flex-col items-center justify-center overflow-y-auto bg-green-500 ">
+ 
+ 
+    
+<div class="bg-yellow-200 w-[%90]" data-controller="reorder"
+data-action="dragstart->reorder#dragstart"
+> 
+
+<ul class="w-full">
+  <% @articles.each do |article| %>
+    <%= render partial: "article", locals: { article: article } %>
+  <% end %>
+</ul>
+
+</div>
+
+```
+
+
+```
+
+
+import { Controller } from "@hotwired/stimulus"
+
+// Connects to data-controller="reorder"
+export default class extends Controller {
+  connect() {}
+
+dragstart(event){
+
+console.log(event);
+
+
+}
+
+}
+
+
+
+
+```
+
+```
+
+<li class="list-row flex justify-between items-center p-4"
+ draggable="true"
+ data-reorderable-id="<%= article.id %>">
+
+
+
+```
+```
+
+import { Controller } from "@hotwired/stimulus"
+
+// Connects to data-controller="reorder"
+export default class extends Controller {
+  connect() {
+    console.log("Reorder controller connected");
+  }
+
+  dragstart(event) {
+    console.log(event);
+    const dataNode = this.getDataNode(event.target);
+    console.log(dataNode);
+  }
+
+  getDataNode(node) {
+    return node.closest("[data-reorderable-id]");
+  }
+}
+
+
+
+```
+
+
+
+
+
+
+
+
+
  so now we've got a reorder
 controller that we can use pretty
 straightforward I'm going to hook this
